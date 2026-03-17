@@ -1,0 +1,167 @@
+/* Анимированный космический фон */
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(-45deg, #050505, #1a1a40, #2e0249, #000000);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    overflow: hidden;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Логотип */
+.logo {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 24px;
+    font-weight: bold;
+    color: #00f2ff; /* Приятный неоновый голубой */
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Контейнер для боксов */
+.container {
+    display: flex;
+    gap: 20px;
+}
+
+.clock-box {
+    background: rgba(255, 255, 255, 0.9);
+    /* Увеличиваем базовый размер */
+    width: 320px;   /* Было 250px, теперь боксы станут шире */
+    height: 350px;  /* Было 300px, чуть добавим высоты для баланса */
+    
+    border-radius: 20px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    position: relative;
+}
+/* 1. Делаем бокс еще шире и выше */
+.clock-box.expanded {
+    width: 600px;   /* Было 400px, стало 600px */
+    height: 500px;  /* Было 400px, стало 500px */
+}
+
+/* 2. Увеличиваем город при расширении */
+.expanded .city-name {
+    font-size: 2rem; /* Сделаем название города чуть крупнее */
+    margin-bottom: 20px;
+}
+
+/* 3. ОГРОМНОЕ время для акцента */
+.expanded .time-display {
+    font-size: 7rem; /* Было 3.5rem, теперь время станет в 2 раза больше */
+    letter-spacing: 5px; /* Немного растянем цифры для стиля */
+}
+
+
+/* Текст внутри (Город и Время) */
+.info-wrapper {
+    text-align: center;
+    transition: all 0.5s ease;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Одинаковый цвет для города и времени */
+.city-name, .time-display {
+    color: #2e0249; /* Глубокий фиолетовый для чтения на белом */
+    transition: all 0.5s ease;
+}
+
+.city-name {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.time-display {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+/* Изменение размеров при расширении */
+.expanded .city-name {
+    font-size: 1.5rem;
+    order: 1; /* Город сверху */
+}
+
+.expanded .time-display {
+    font-size: 3.5rem; /* Время становится больше в центре */
+    order: 2;
+}
+
+/* Элементы управления */
+.city-select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.expand-btn {
+    background: #2e0249;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.expand-btn:hover {
+    background: #4a0475;
+}
+/* Стиль для скрытия неактивного бокса */
+.clock-box.hidden {
+    opacity: 0;
+    pointer-events: none; /* Чтобы нельзя было нажать на скрытый бокс */
+    transform: scale(0.8); /* Слегка уменьшаем при исчезновении */
+    width: 0; /* Убираем занимаемое место */
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+}
+
+/* Плавный переход для всех свойств */
+.clock-box {
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* Анимация ухода старого времени (падает вниз) */
+@keyframes fallDown {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(50px); opacity: 0; }
+}
+
+/* Анимация появления нового времени (прилетает сверху) */
+@keyframes comeIn {
+    0% { transform: translateY(-50px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Класс, который мы будем на мгновение вешать на время */
+.time-changing {
+    animation: fallDown 0.3s forwards;
+}
+
+.time-new {
+    animation: comeIn 0.3s forwards;
+}

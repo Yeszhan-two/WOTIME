@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WOTIME</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="logo">WOTIME</div>
+
+    <div class="container">
+        <div class="clock-box" id="box1">
+            <select class="city-select" onchange="updateTimeZone(1, this.value)">
+                <option value="Europe/Moscow">Moscow</option>
+                <option value="America/New_York">New York</option>
+                <option value="Asia/Tokyo">Tokyo</option>
+                <option value="Europe/London">London</option>
+                <option value="Asia/Almaty">Almaty</option>
+            </select>
+            <div class="info-wrapper">
+                <div class="city-name">Moscow</div>
+                <div class="time-display">00:00:00</div>
+            </div>
+            <button class="expand-btn" onclick="toggleExpand(1)">Expand</button>
+        </div>
+
+        <div class="clock-box" id="box2">
+            <select class="city-select" onchange="updateTimeZone(2, this.value)">
+                <option value="Europe/London">London</option>
+                <option value="Europe/Moscow">Moscow</option>
+                <option value="America/New_York">New York</option>
+                <option value="Asia/Tokyo">Tokyo</option>
+                <option value="Asia/Dubai">Dubai</option>
+            </select>
+            <div class="info-wrapper">
+                <div class="city-name">London</div>
+                <div class="time-display">00:00:00</div>
+            </div>
+            <button class="expand-btn" onclick="toggleExpand(2)">Expand</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
